@@ -13,9 +13,11 @@ const config = {
   // On the static host (GitHub Pages) emit directory-style routes
   // (`en/index.html` rather than `en.html`) so URLs with a trailing slash —
   // including the root `/` → `/en/` redirect — resolve instead of 404ing.
+  // Otherwise build a standalone server: that is the artifact Prisma Compute
+  // assembles and runs.
   ...(isStaticExport
     ? { output: 'export', trailingSlash: true, images: { unoptimized: true } }
-    : {}),
+    : { output: 'standalone' }),
 };
 
 export default withMDX(config);
